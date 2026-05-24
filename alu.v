@@ -1,0 +1,40 @@
+module alu(input [7:0]a, input [7:0]b, input [2:0] sel, output reg [7:0]out, output reg carry, output reg overflow,  output reg zero);
+always @(*) begin
+    carry=0;
+    overflow=0;
+    case(sel)
+    3'b000:begin
+        {carry,out}=a+b;
+        overflow=(a[7]==b[7])&&(a[7]!=out[7]);
+    end
+    3'b001:begin
+        {carry,out}=a-b;
+        overflow=(a[7]==b[7])&&(a[7]!=out[7]);
+    end
+    3'b010:begin
+        out=a&b;
+    end
+    3'b011:begin
+        out=a|b;
+    end
+    3'b100:begin
+        out=a^b;
+    end
+    3'b101:begin
+        out=a<<1;
+    end
+    3'b110:begin
+        out=b>>2;
+    end
+    3'b111:begin
+        out=(a>=b);
+    end
+    default:begin
+        out=0;
+        carry=0;
+        overflow=0;
+    end
+    endcase
+    zero=(out==8'b00000000);
+end
+endmodule
